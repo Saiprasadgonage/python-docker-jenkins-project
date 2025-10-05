@@ -1,5 +1,10 @@
-def greet():
-    return "Hello, Jenkins + Docker!"
+from flask import Flask
 
-if __name__ == "__main__":
-    print(greet())
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Hello from Flask + Docker + Jenkins!"
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)
